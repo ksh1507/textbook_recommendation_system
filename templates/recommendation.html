@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📘 Recommended Books</h1>
+
+    {% if books %}
+    <div class="books">
+        {% for book in books %}
+        <div class="card">{{ book }}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No books found for your selection.</p>
+    {% endif %}
+
+    <br>
+    <a href="/"><button>Go Back</button></a>
+</div>
+</body>
+</html>
